@@ -1,0 +1,10 @@
+# Godot 4 specific ignores
+.godot/
+project_t-story/.godot/
+
+# macOS metadata
+.DS_Store
+
+# Godot export binaries & packages
+*.pck
+EXEs/
