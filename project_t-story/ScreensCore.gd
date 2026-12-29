@@ -144,6 +144,11 @@ func _ready():
 	ScreenFadeStatus = FadingFromBlack
 	ScreenFadeTransparency = 1.0
 
+	if (DataCore.SteamVersion == false):
+		ScreenToDisplay = MITScreen
+	else:
+		ScreenToDisplay = HTML5Screen
+
 	if (OS.get_name() == "Windows" or OS.get_name() == "Linux"):
 		OperatingSys = OSDesktop
 	elif OS.get_name() == "Web":
@@ -302,7 +307,10 @@ func DisplayHTML5Screen():
 func DisplayGodotScreen():
 	if ScreenFadeStatus == FadingFromBlack && ScreenFadeTransparency == 1.0:
 		RenderingServer.set_default_clear_color(Color(0.0, 0.0, 0.0, 1.0))
-		VisualsCore.DrawSprite(5, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 3, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		if (DataCore.SteamVersion == true):
+			VisualsCore.DrawSprite(5, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		else:
+			VisualsCore.DrawSprite(6, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
 
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Version "+DataCore.GODOT_VERSION, 445+10, 185+20+20, 4, 0, 1, 23, 1.0, 1.0, 0, 0.7, 0.7, 0.7, 1.0, 0.9, 0.9, 0.9)
 
@@ -383,7 +391,11 @@ func DisplayTitleScreen():
 			buttonY+=buttonOffsetY
 
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, LogicCore.Version, -15, 640-19+12, 4, 2, 1, 6, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
-		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Team: ''BetaMax Heroes''", 0, 640-19-4, 4, 1, 0, 25, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
+		
+		if (DataCore.SteamVersion == false):
+			VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Team: ''BetaMax Heroes''", 0, 640-19-4, 4, 1, 0, 25, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
+		else:
+			VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Published By: ''Team Techno Force''", 0, 640-19-4, 4, 1, 0, 25, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
 
 		InterfaceCore.ArrowSetSelectedByKeyboardLast = -1
 

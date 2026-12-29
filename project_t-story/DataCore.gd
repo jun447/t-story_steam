@@ -18,6 +18,9 @@
 # "DataCore.gd"
 extends Node2D
 
+var SteamVersion = true
+var NumberOfRuns = 0
+
 var HighScoreName = []
 var HighScoreLevel = []
 var HighScoreScore = []
@@ -25,7 +28,7 @@ var HighScoreScore = []
 var PlayerWithHighestScore
 var NewHighScoreRank
 
-const FILE_NAME = "user://TetriStory-Retail5_0_0-af-game-data.json"
+const FILE_NAME = "user://TetriStory-Retail5_0_0-ag-game-data.json"
 var godot_Temp_Version = Engine.get_version_info()
 var GODOT_VERSION = str(godot_Temp_Version.major)+ "."+ str(godot_Temp_Version.minor)+ "."+ str(godot_Temp_Version.patch)+ "+"
 
@@ -67,7 +70,8 @@ func ClearHighScores():
 	for mode in range(0, 6):
 		HighScoreName[mode][0] = "JeZxLee"
 		HighScoreName[mode][1] = "Alexey Pajitnov"
-		HighScoreName[mode][2] = "junaid_develops - Fiverr.com"
+		if (SteamVersion == false):  HighScoreName[mode][2] = "junaid_develops - Fiverr.com"
+		else:  HighScoreName[mode][2] = "junaid_develops"
 		HighScoreName[mode][3] = "flairetic"
 		HighScoreName[mode][4] = "EvanR"
 		HighScoreName[mode][5] = "Daotheman"
@@ -136,6 +140,9 @@ func LoadOptionsAndHighScores():
 
 	LogicCore.SecretCodeCombined = (LogicCore.SecretCode[0]*1000)+(LogicCore.SecretCode[1]*100)+(LogicCore.SecretCode[2]*10)+(LogicCore.SecretCode[3]*1)
 
+	NumberOfRuns = config.get_value("Options", "NumberOfRuns")
+	if (NumberOfRuns < 26):  NumberOfRuns+=1
+
 	pass
 
 #----------------------------------------------------------------------------------------
@@ -164,6 +171,8 @@ func SaveOptionsAndHighScores():
 	config.set_value("Options", "JoyRightMapped", InputCore.JoyRightMapped)
 	config.set_value("Options", "JoyButtonOneMapped", InputCore.JoyButtonOneMapped)
 	config.set_value("Options", "JoyButtonTwoMapped", InputCore.JoyButtonTwoMapped)
+
+	config.set_value("Options", "NumberOfRuns", NumberOfRuns)
 
 	var _warnErase = config.save(FILE_NAME)
 

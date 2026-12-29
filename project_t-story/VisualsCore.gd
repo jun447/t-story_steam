@@ -141,8 +141,11 @@ func _ready():
 	Sprites.SpriteImage[2] = load("res://media/images/backgrounds/BG_GameController.png")
 	Sprites.SpriteActive[2] = true
 
-	Sprites.SpriteImage[5] = load("res://media/images/logos/GodotLogo.png")
+	Sprites.SpriteImage[5] = load("res://media/images/backgrounds/BG_Godot_Logo2.png")
 	Sprites.SpriteActive[5] = true
+
+	Sprites.SpriteImage[6] = load("res://media/images/backgrounds/BG_Godot_Logo.png")
+	Sprites.SpriteActive[6] = true
 
 	Sprites.SpriteImage[10] = load("res://media/images/backgrounds/BG_Title.png")
 	Sprites.SpriteActive[10] = true
@@ -619,8 +622,12 @@ func LoadAboutScreenTexts():
 
 	AddAboutScreenText(LogicCore.Version, 1.0)
 
-	AddAboutScreenText("Copyright 2027 By:", 1.0)
-	AddAboutScreenText("Team: ''BetaMax Heroes''", 1.0)
+	if (DataCore.SteamVersion == true):
+		AddAboutScreenText("Published By:", 1.0)
+		AddAboutScreenText("''Team Techno Force''", 1.0)
+	else:
+		AddAboutScreenText("Copyright 2027 By:", 1.0)
+		AddAboutScreenText("Team: ''BetaMax Heroes''", 1.0)
 
 	AddAboutScreenText("Original Concept By:", 0.0)
 	AddAboutScreenText("Alexey Pajitnov", 1.0)
@@ -636,18 +643,18 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("Made With 100% FREE:", 0.0)
 	AddAboutScreenText("''Godot Game Engine''", 1.0)
 	AddAboutScreenText("Version "+ DataCore.GODOT_VERSION, 1.0)
-	AddAboutScreenText("[GodotEngine.org]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[GodotEngine.org]", 1.0)
 
 	AddAboutScreenText("Linux Flatpak Created & Submitted To Flathub By:", 0.0)
 	AddAboutScreenText("''junaid_develops''", 1.0)
-	AddAboutScreenText("[For Hire Pro On: Fiverr.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[For Hire Pro On: Fiverr.com]", 1.0)
 
 	AddAboutScreenText("''Godot Game Engine'' Recommended By:", 0.0)
 	AddAboutScreenText("''Yuri S.''", 1.0)
 
 	AddAboutScreenText("Game Built On:", 0.0)
 	AddAboutScreenText("Genuine ''Linux Mint Cinnamon 64Bit'' Linux OS", 1.0)
-	AddAboutScreenText("[LinuxMint.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[LinuxMint.com]", 1.0)
 	AddAboutScreenText("Real Programmers Use Linux!", 1.0)
 
 	AddAboutScreenText("Project Produced By:", 0.0)
@@ -680,11 +687,17 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("''Gift Of Sight™'' Puzzle Game A.I. Programmers:", 0.0)
 	AddAboutScreenText("Yiyuan Lee", 1.0)
 	AddAboutScreenText("''JeZxLee''", 1.0)
-	AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	if (DataCore.SteamVersion == false):
+		AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	else:
+		AddAboutScreenText("''junaid_develops''", 1.0)
 	AddAboutScreenText("''flairetic''", 1.0)
 
 	AddAboutScreenText("Support Game Programmers:", 0.0)
-	AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	if (DataCore.SteamVersion == false):
+		AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	else:
+		AddAboutScreenText("''junaid_develops''", 1.0)
 	AddAboutScreenText("''flairetic''", 1.0)
 	AddAboutScreenText("''EvanR''", 1.0)
 	AddAboutScreenText("''Daotheman''", 1.0)
@@ -703,15 +716,15 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("Intro/Ending Music:", 0.0)
 	AddAboutScreenText("''All That's Left With Hook''", 1.0)
 	AddAboutScreenText("by Tunna Beatz", 1.0)
-	AddAboutScreenText("[TunnaBeatz.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[TunnaBeatz.com]", 1.0)
 
 	AddAboutScreenText("Music Soundtrack By:", 0.0)
 	AddAboutScreenText("''Free Stock Music''", 1.0)
-	AddAboutScreenText("[Free-Stock-Music.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[Free-Stock-Music.com]", 1.0)
 	AddAboutScreenText("''Jamendo Music''", 1.0)
-	AddAboutScreenText("[Jamendo.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[Jamendo.com]", 1.0)
 	AddAboutScreenText("''YouTube Music''", 1.0)
-	AddAboutScreenText("[YouTube.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[YouTube.com]", 1.0)
 
 	AddAboutScreenText("Title Music:", 0.0)
 	AddAboutScreenText("''Fight To Win, Win For Love'' by Suno A.I. | suno.com", 1.0)
@@ -777,21 +790,21 @@ func LoadAboutScreenTexts():
 
 	AddAboutScreenText("PNG Graphics Edited In:", 0.0)
 	AddAboutScreenText("Genuine ''PixelNEO'' For Windows Under WINE", 1.0)
-	AddAboutScreenText("[VisualNEO.com/product/pixelneo]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[VisualNEO.com/product/pixelneo]", 1.0)
 	AddAboutScreenText("- Free Linux Alternative: ''Krita'' -", 1.0)
 
 	AddAboutScreenText("PNG Graphics Optimized Using:", 0.0)
 	AddAboutScreenText("''TinyPNG''", 1.0)
-	AddAboutScreenText("[www.TinyPNG.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[www.TinyPNG.com]", 1.0)
 
 	AddAboutScreenText("OGG Audio Edited In:", 0.0)
 	AddAboutScreenText("Genuine ''GoldWave'' For Windows Under WINE", 1.0)
-	AddAboutScreenText("[www.GoldWave.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[www.GoldWave.com]", 1.0)
 	AddAboutScreenText("- Free Linux Alternative: ''Audacity'' -", 1.0)
 
 	AddAboutScreenText("''T-Story 110%™'' Logo Created In:", 0.0)
 	AddAboutScreenText("Genuine Microsoft Office 2021 Plus Publisher", 1.0)
-	AddAboutScreenText("[Office.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[Office.com]", 1.0)
 
 	AddAboutScreenText("Game Created On A:", 0.0)
 	AddAboutScreenText("Hyper-Custom ''JeZxLee'' Pro-Built Desktop", 1.0)
@@ -873,7 +886,8 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText(" ", 1.0)
 	AddAboutScreenText("''You!''", 1.0)
 
-	AddAboutScreenText("A 110% By Team: ''BetaMax Heroes''!", 0.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("A 110% By Team: ''BetaMax Heroes''!", 0.0)
+	else:  AddAboutScreenText("Published By: ''Team Techno Force'' !", 0.0)
 	AddAboutScreenText(" ", 1.0)
 
 	DrawText(AboutTextsStartIndex, AboutTexts.AboutTextsText[AboutTextsStartIndex], ((ScreenWidth/2.0)+100.0), ScreenHeight+25, 4, 0, 1, 23, 1.0, 1.0, 0, 1.0, 1.0, AboutTexts.AboutTextsBlue[AboutTextsStartIndex-10], 0.0, 0.0, 0.0, 0.0)
