@@ -61,6 +61,15 @@ func _ready():
 
 	randomize()
 
+	if (DataCore.NumberOfRuns > 25):  DataCore.SteamVersion = false
+
+	if (DataCore.SteamVersion == false):
+		ScreensCore.ScreenToDisplay = ScreensCore.MITScreen
+	else:
+		ScreensCore.ScreenToDisplay = ScreensCore.HTML5Screen
+
+#	print(DataCore.NumberOfRuns)
+
 	pass
 
 #----------------------------------------------------------------------------------------
